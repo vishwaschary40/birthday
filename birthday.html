@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Saanvi</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin:0; padding:0;
+    height:100%;
+    font-family:'Courier New', monospace;
+    overflow-x: hidden;
+    background: #000; /* hidden behind password */
+  }
+
+  /* Password Modal Fullscreen */
+  #passwordModal {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: #f5e9dc; /* warm cream */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    flex-direction: column;
+  }
+  #passwordModal h2 { margin-bottom:10px; font-size:2rem; color:#b38b6d; }
+  #passwordModal p { font-size:1.2rem; margin-bottom:15px; color:#4b2e2e; }
+  #passwordModal input {
+    padding: 10px;
+    font-size:1rem;
+    width:60%;
+    border-radius:5px;
+    border:1px solid #b38b6d;
+    text-align:center;
+  }
+  #passwordModal button {
+    padding:10px 20px;
+    margin-top:15px;
+    background:#b38b6d;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:1rem;
+  }
+  #passwordModal #funMsg {
+    margin-top:15px;
+    color:#a64b4b;
+    font-weight:bold;
+    min-height:24px;
+  }
+
+  /* Page Content Hidden Initially */
+  .content { display:none; }
+
+  /* Title */
+  h1.title {
+    font-family:'Pacifico', cursive;
+    font-size:4rem;
+    text-align:center;
+    margin-top:30px;
+    color:#b38b6d;
+    text-shadow:0 0 8px #b38b6d,0 0 16px #a67c52;
+    z-index:10;
+  }
+
+  /* Hologram Canvas */
+  #asciiCanvas {
+    display:block;
+    margin: 40px auto;
+    width:auto;
+    height:60vh;
+    background:transparent;
+    z-index:5;
+  }
+
+  /* Floating Sparkles */
+  #particleCanvas {
+    position: fixed; top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Birthday Message */
+  .message {
+  max-width:75vw;
+  margin:40px auto;
+  font-size:1.2rem;
+  line-height:1.7;
+  text-align:justify;
+  background: rgba(255,245,230,0.7); /* soft cream overlay */
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(179,139,109,0.6);
+  color:#4b2e2e;
+  backdrop-filter: blur(5px);
+  font-family:'Georgia', serif;
+}
+
+.message p {
+  margin-bottom:18px;
+}
+
+.message .signature {
+  text-align:right;
+  font-family: 'Pacifico', cursive;
+  font-size:1.5rem;
+  color:#b38b6d;
+  margin-top:20px;
+}
+
+@media(max-width:768px){
+  .message {
+    font-size:1rem;
+    padding:20px;
+  }
+  .message .signature {
+    font-size:1.3rem;
+  }
+}
+
+
+  @media(max-width:768px){
+    h1.title{ font-size:2.5rem; }
+    .message{ font-size:1rem; }
+    #asciiCanvas{ height:50vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Password Modal -->
+<div id="passwordModal">
+  <h2>Answer to enter:</h2>
+  <p>What Vishwas loves you to call?</p>
+  <input type="text" id="passInput" placeholder="Type your answer here" />
+  <br>
+  <button onclick="checkPassword()">Enter</button>
+  <div id="funMsg"></div>
+</div>
+
+<!-- Page Content -->
+<div class="content">
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Title -->
+  <h1 class="title">Happy Birthday Saanvi!</h1>
+
+  <!-- Hologram -->
+  <canvas id="asciiCanvas"></canvas>
+
+  <!-- Birthday Message -->
+  <!-- Birthday Message -->
+ <div class="message">
+   <p>
+     From the very first days at R&E block, lunch breaks became the highlight of my day — sharing laughs, awkward confessions, and little adventures. I was new and clueless, but your presence made everything feel lighter. Who knew that the class CR would become the heart of all our fun?
+   </p>
+   <p>
+     I still remember joining the “Lunch Squad” <span style="font-style:italic;">(live to eat 😊)</span>, all the chichhore antics during photo shoots, and our first college Fest together. Every silly photo, every playful prank, and every memory we created — from your unstoppable energy to the 2200 cute, chaotic snapshots I found — has left an imprint on my heart. Even the small things, like the empty Rose milk glass or being your “personal photographer,” made ordinary days unforgettable.
+   </p>
+   <p>
+     Our trips, like Chevella, the birthday surprises, cafe hangouts, and countless laughter-filled moments in class — all of them remind me how magical it is to share these years with you. You’ve always been a roaring tigress, bold and fearless, yet kind and radiant in your own way.
+   </p>
+   <p>
+     This year, with all the playful splashes, little annoyances, and eye-opening lessons, you’ve added so much joy to life. Making your birthday gift was my way of capturing just a fraction of the happiness you bring. Because honestly, your birthday isn’t just special — you are special, and you’re everyone’s favorite.
+   </p>
+   <p>
+     Whenever life gets heavy, just revisit these memories and know that smiles, laughter, and warmth are always here for you. Keep shining, keep laughing, and enjoy your day to the fullest.
+   </p>
+   <p class="signature">— Vishwaa</p>
+ </div>
+
+
+<script>
+/* Password Logic */
+const validAnswers = ["aagam shivaratri","aagam","saanvi csm","aagam csm","aagam shivratri","aagam shivratri csm"];
+const funResponses = [
+  "Oops! Try harder 😉",
+  "Haha, nope! Guess again 😁",
+  "Vishwas will be disappointed 😜",
+  "Nice try! But wrong 😎",
+  "Serously???",
+  "Go saanvi, you can do it! 🎉"
+
+];
+
+function checkPassword(){
+  const input = document.getElementById('passInput').value.toLowerCase().trim();
+  const modal = document.getElementById('passwordModal');
+  const funMsg = document.getElementById('funMsg');
+  if(validAnswers.includes(input)){
+    modal.style.display = 'none';
+    document.querySelector('.content').style.display = 'block';
+  } else {
+    funMsg.textContent = funResponses[Math.floor(Math.random()*funResponses.length)];
+    document.getElementById('passInput').value = "";
+  }
+}
+
+/* ASCII Hologram */
+const chars = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+const img = new Image();
+img.src = "photob.png"; // your photo
+img.crossOrigin = "anonymous";
+
+img.onload = () => {
+  const scale = 1;  // increase image resolution
+  const tempCanvas = document.createElement("canvas");
+  const tctx = tempCanvas.getContext("2d");
+  tempCanvas.width = img.width * scale;
+  tempCanvas.height = img.height * scale;
+  tctx.drawImage(img, 0, 0, tempCanvas.width, tempCanvas.height);
+
+  const imageData = tctx.getImageData(0,0,tempCanvas.width,tempCanvas.height);
+  const data = imageData.data;
+
+  const outputCanvas = document.getElementById("asciiCanvas");
+  const octx = outputCanvas.getContext("2d");
+
+  const cellW = 4;   // increase character width
+  const cellH = 8;   // increase character height
+  outputCanvas.width = tempCanvas.width * cellW;
+  outputCanvas.height = tempCanvas.height * cellH;
+
+  // Floating effect
+  let angle = 0;
+  function draw(){
+    octx.clearRect(0,0,outputCanvas.width,outputCanvas.height);
+    angle += 0.01;
+    const dx = Math.sin(angle)*2;
+    const dy = Math.cos(angle)*2;
+
+    for(let y=0; y<tempCanvas.height; y++){
+      for(let x=0; x<tempCanvas.width; x++){
+        const i = (y*tempCanvas.width + x)*4;
+        const r = data[i], g = data[i+1], b = data[i+2];
+        const brightness = (0.299*r + 0.587*g + 0.114*b)/255;
+        const char = chars[Math.floor(brightness*(chars.length-1))];
+        const pastelR = Math.min(255,r+60);
+        const pastelG = Math.min(255,g+60);
+        const pastelB = Math.min(255,b+60);
+        octx.fillStyle = `rgb(${pastelR},${pastelG},${pastelB})`;
+        octx.fillText(char, x*cellW + dx, y*cellH + dy);
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+};
+
+/* Sparkles Particles */
+const pCanvas = document.getElementById('particleCanvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+
+function initParticles(){
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+  particles = [];
+  for(let i=0;i<120;i++){
+    particles.push({
+      x: Math.random()*pCanvas.width,
+      y: Math.random()*pCanvas.height,
+      vx: (Math.random()-0.5)*0.4,
+      vy: (Math.random()-0.5)*0.4,
+      size: Math.random()*2+1,
+      color: `rgba(255, 228, 196,${Math.random()*0.5+0.3})`
+    });
+  }
+}
+function animateParticles(){
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  particles.forEach(p=>{
+    p.x += p.vx; p.y += p.vy;
+    if(p.x>pCanvas.width) p.x=0;
+    if(p.x<0) p.x=pCanvas.width;
+    if(p.y>pCanvas.height) p.y=0;
+    if(p.y<0) p.y=pCanvas.height;
+    pCtx.fillStyle = p.color;
+    pCtx.beginPath();
+    pCtx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    pCtx.fill();
+  });
+  requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('load',()=>{
+  initParticles();
+  animateParticles();
+});
+window.addEventListener('resize',()=>{
+  initParticles();
+});
+</script>
+</body>
+</html>
